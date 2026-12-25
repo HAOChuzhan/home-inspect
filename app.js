@@ -365,171 +365,170 @@ function getZoneFill(stageId) {
 
 function buildFurnitureSvg() {
   const fStroke = '#7C6D58';
-  const fFill = 'rgba(255, 253, 248, 0.72)';
-  const cabFill = 'rgba(235, 226, 210, 0.78)';
+  const fFill = 'rgba(255, 253, 248, 0.78)';
+  const cabFill = 'rgba(232, 222, 204, 0.84)';
 
   return `
     <g class="fp-furniture" stroke="${fStroke}" stroke-width="0.9" fill="${fFill}">
-      <!-- ===== 1. 上方次卧（1.5m床 + 北窗书桌 + 满墙衣柜） ===== -->
+      <!-- ===== 1. 上方次卧（120..222, 46..176；门在右下 184..216） ===== -->
       <!-- 北窗书桌 -->
-      <rect x="122" y="43" width="60" height="12" rx="1.5" fill="${cabFill}"/>
-      <text x="152" y="51.5" class="fp-furn-label">书桌</text>
-      <!-- 1.5m 床（靠左墙，留足上方标注带） -->
-      <rect x="112" y="88" width="56" height="42" rx="2"/>
-      <rect x="114" y="92" width="11" height="15" rx="2"/>
-      <rect x="114" y="111" width="11" height="15" rx="2"/>
-      <line x1="132" y1="88" x2="132" y2="130" stroke-dasharray="2,2"/>
-      <text x="149" y="111.5" class="fp-furn-label">1.5m床</text>
+      <rect x="132" y="50" width="66" height="14" rx="1.5" fill="${cabFill}"/>
+      <text x="165" y="59.5" class="fp-furn-label">北窗书桌</text>
+      <!-- 1.5m 床（靠左外墙） -->
+      <rect x="124" y="98" width="56" height="44" rx="2"/>
+      <rect x="126" y="102" width="11" height="16" rx="2"/>
+      <rect x="126" y="122" width="11" height="16" rx="2"/>
+      <line x1="144" y1="98" x2="144" y2="142" stroke-dasharray="2,2"/>
+      <text x="161" y="122.5" class="fp-furn-label">1.5m床</text>
       <!-- 床头柜 -->
-      <rect x="112" y="133" width="14" height="14" rx="1.5" fill="${cabFill}"/>
-      <!-- 右侧满墙衣柜 -->
-      <rect x="193" y="48" width="17" height="78" rx="1" fill="${cabFill}" stroke-dasharray="3,1.5"/>
-      <line x1="193" y1="74" x2="210" y2="74" stroke-width="0.6"/>
-      <line x1="193" y1="100" x2="210" y2="100" stroke-width="0.6"/>
-      <text x="201.5" y="89.5" class="fp-furn-label">衣柜</text>
+      <rect x="124" y="146" width="14" height="14" rx="1.5" fill="${cabFill}"/>
+      <!-- 右侧满墙衣柜（避开右下门洞） -->
+      <rect x="202" y="66" width="17" height="76" rx="1" fill="${cabFill}" stroke-dasharray="3,1.5"/>
+      <line x1="202" y1="91" x2="219" y2="91" stroke-width="0.6"/>
+      <line x1="202" y1="117" x2="219" y2="117" stroke-width="0.6"/>
+      <text x="210.5" y="106" class="fp-furn-label" transform="rotate(-90 210.5 106)">衣柜</text>
 
-      <!-- ===== 2. 玄关（嵌入式鞋柜 / 强弱电箱位） ===== -->
-      <rect x="114" y="154" width="52" height="12" rx="1" fill="${cabFill}" stroke-dasharray="3,1.5"/>
-      <text x="140" y="162.5" class="fp-furn-label">鞋柜/电箱</text>
+      <!-- ===== 2. 玄关（120..222, 176..224；强弱电箱凹位做薄款玄关柜） ===== -->
+      <rect x="126" y="179" width="52" height="12" rx="1" fill="${cabFill}" stroke-dasharray="3,1.5"/>
+      <text x="152" y="187.5" class="fp-furn-label">鞋柜/电箱</text>
 
-      <!-- ===== 3. 厨房（L/U型橱柜 + 窗下水槽 + 燃气灶 + 冰箱位） ===== -->
-      <!-- 顶部与右侧连体操作台 -->
-      <path d="M 215 69 L 313 69 L 313 150 L 293 150 L 293 88 L 215 88 Z" fill="${cabFill}"/>
-      <!-- 窗下双槽水槽 -->
-      <rect x="244" y="72" width="38" height="13" rx="2" fill="#FFFFFF"/>
-      <line x1="263" y1="72" x2="263" y2="85" stroke-width="0.7"/>
-      <circle cx="253" cy="78.5" r="1.4" fill="${fStroke}"/>
-      <circle cx="273" cy="78.5" r="1.4" fill="${fStroke}"/>
-      <!-- 右侧双头燃气灶（邻近烟道） -->
-      <rect x="295.5" y="95" width="15" height="34" rx="2" fill="#FFFFFF"/>
-      <circle cx="303" cy="104" r="4.2" fill="none"/>
-      <circle cx="303" cy="120" r="4.2" fill="none"/>
+      <!-- ===== 3. 厨房（222..330, 84..188；下口 y=188 为全宽推拉门） ===== -->
+      <!-- L 型连体操作台 -->
+      <path d="M 225 87 L 327 87 L 327 166 L 307 166 L 307 106 L 225 106 Z" fill="${cabFill}"/>
+      <!-- 北窗下双槽水槽 -->
+      <rect x="255" y="90" width="38" height="13" rx="2" fill="#FFFFFF"/>
+      <line x1="274" y1="90" x2="274" y2="103" stroke-width="0.7"/>
+      <circle cx="264" cy="96.5" r="1.4" fill="${fStroke}"/>
+      <circle cx="284" cy="96.5" r="1.4" fill="${fStroke}"/>
+      <!-- 右侧双头燃气灶（紧邻设备平台烟道） -->
+      <rect x="309.5" y="114" width="15" height="36" rx="2" fill="#FFFFFF"/>
+      <circle cx="317" cy="124" r="4.2" fill="none"/>
+      <circle cx="317" cy="140" r="4.2" fill="none"/>
       <!-- 左侧双开门冰箱位 -->
-      <rect x="216" y="94" width="28" height="26" rx="2" fill="${cabFill}"/>
-      <line x1="216" y1="107" x2="244" y2="107" stroke-width="0.6"/>
-      <text x="230" y="109.5" class="fp-furn-label">冰箱</text>
+      <rect x="226" y="112" width="28" height="28" rx="2" fill="${cabFill}"/>
+      <line x1="226" y1="126" x2="254" y2="126" stroke-width="0.6"/>
+      <text x="240" y="128.5" class="fp-furn-label">冰箱</text>
 
-      <!-- ===== 4. 设备平台（空调外机位） ===== -->
-      <rect x="342" y="76" width="27" height="38" rx="2" fill="rgba(255,255,255,0.65)" stroke-dasharray="3,2"/>
-      <circle cx="355.5" cy="95" r="9" fill="none" stroke-width="0.8"/>
-      <text x="355.5" y="97.5" class="fp-furn-label">外机</text>
+      <!-- ===== 4. 设备平台（330..390, 84..216；含烟道与外机） ===== -->
+      <rect x="355" y="94" width="29" height="42" rx="2" fill="rgba(255,255,255,0.7)" stroke-dasharray="3,2"/>
+      <circle cx="369.5" cy="115" r="9.5" fill="none" stroke-width="0.8"/>
+      <text x="369.5" y="117.5" class="fp-furn-label">外机</text>
 
-      <!-- ===== 5. 餐厅（靠公卫墙餐边柜 + 6人长餐桌） ===== -->
-      <rect x="172" y="196" width="16" height="68" rx="1" fill="${cabFill}" stroke-dasharray="3,1.5"/>
-      <text x="180" y="232" class="fp-furn-label" transform="rotate(-90 180 232)">餐边柜</text>
-      <!-- 餐桌 + 6把餐椅 -->
-      <rect x="216" y="186" width="66" height="36" rx="3"/>
-      <text x="249" y="206.5" class="fp-furn-label">6人餐桌</text>
-      <rect x="223" y="179" width="14" height="5" rx="1.5"/>
-      <rect x="242" y="179" width="14" height="5" rx="1.5"/>
-      <rect x="261" y="179" width="14" height="5" rx="1.5"/>
-      <rect x="223" y="224" width="14" height="5" rx="1.5"/>
-      <rect x="242" y="224" width="14" height="5" rx="1.5"/>
-      <rect x="261" y="224" width="14" height="5" rx="1.5"/>
+      <!-- ===== 5. 餐厅（公卫右墙完整无门 -> 整面餐边柜 + 6人餐桌） ===== -->
+      <rect x="175" y="228" width="16" height="88" rx="1" fill="${cabFill}" stroke-dasharray="3,1.5"/>
+      <text x="183" y="274" class="fp-furn-label" transform="rotate(-90 183 274)">餐边柜</text>
+      <!-- 6 人长餐桌 -->
+      <rect x="222" y="212" width="70" height="36" rx="3"/>
+      <text x="257" y="232.5" class="fp-furn-label">6人餐桌</text>
+      <rect x="230" y="205" width="14" height="5" rx="1.5"/>
+      <rect x="250" y="205" width="14" height="5" rx="1.5"/>
+      <rect x="270" y="205" width="14" height="5" rx="1.5"/>
+      <rect x="230" y="250" width="14" height="5" rx="1.5"/>
+      <rect x="250" y="250" width="14" height="5" rx="1.5"/>
+      <rect x="270" y="250" width="14" height="5" rx="1.5"/>
 
-      <!-- ===== 6. 客厅（横厅式：沙发面朝下方实墙电视柜，左留过道、右通阳台） ===== -->
-      <!-- 四人位 + 贵妃榻 L 型沙发 -->
-      <path d="M 206 270 L 298 270 L 298 312 L 274 312 L 274 296 L 206 296 Z" rx="3"/>
-      <line x1="206" y1="276" x2="298" y2="276" stroke-width="0.7"/>
-      <line x1="236" y1="276" x2="236" y2="296" stroke-width="0.6"/>
-      <line x1="274" y1="276" x2="274" y2="296" stroke-width="0.6"/>
-      <text x="242" y="289" class="fp-furn-label">大沙发</text>
+      <!-- ===== 6. 客厅（沙发面朝下方实墙电视柜，左留过道直达三卧） ===== -->
+      <path d="M 216 300 L 314 300 L 314 344 L 290 344 L 290 326 L 216 326 Z"/>
+      <line x1="216" y1="306" x2="314" y2="306" stroke-width="0.7"/>
+      <line x1="248" y1="306" x2="248" y2="326" stroke-width="0.6"/>
+      <line x1="290" y1="306" x2="290" y2="326" stroke-width="0.6"/>
+      <text x="253" y="319" class="fp-furn-label">四人位大沙发</text>
       <!-- 茶几 -->
-      <rect x="220" y="308" width="44" height="20" rx="4"/>
-      <text x="242" y="320.5" class="fp-furn-label">茶几</text>
+      <rect x="232" y="338" width="46" height="20" rx="4"/>
+      <text x="255" y="350.5" class="fp-furn-label">茶几</text>
       <!-- 下方实墙电视柜 + 电视 -->
-      <rect x="208" y="348" width="90" height="13" rx="1.5" fill="${cabFill}"/>
-      <line x1="226" y1="358" x2="280" y2="358" stroke="#1B232A" stroke-width="2"/>
-      <text x="253" y="356" class="fp-furn-label">电视柜</text>
+      <rect x="224" y="378" width="96" height="14" rx="1.5" fill="${cabFill}"/>
+      <line x1="244" y1="389" x2="300" y2="389" stroke="#1B232A" stroke-width="2"/>
+      <text x="272" y="386.5" class="fp-furn-label">电视柜</text>
 
-      <!-- ===== 7. 右侧长阳台（绿植 + 晾衣区 + 下端双立管旁洗烘家政柜） ===== -->
-      <!-- 上端绿植与休闲椅 -->
-      <circle cx="356" cy="186" r="7" fill="rgba(166, 214, 179, 0.5)"/>
-      <rect x="334" y="200" width="26" height="20" rx="5"/>
-      <!-- 顶装电动晾衣架虚线框 -->
-      <rect x="332" y="268" width="26" height="39" rx="2" fill="none" stroke-dasharray="3,2" stroke-width="0.7"/>
-      <line x1="339" y1="272" x2="339" y2="303" stroke-width="0.6"/>
-      <line x1="351" y1="272" x2="351" y2="303" stroke-width="0.6"/>
-      <text x="345" y="290" class="fp-furn-label">晾衣区</text>
-      <!-- 下端双立管旁：洗烘一体 + 家政洗手台 -->
-      <rect x="340" y="314" width="31" height="46" rx="1.5" fill="${cabFill}"/>
-      <circle cx="355.5" cy="328" r="7.5" fill="#FFFFFF"/>
-      <text x="355.5" y="349" class="fp-furn-label">洗烘/柜</text>
+      <!-- ===== 7. 右侧长阳台（330..390, 216..396；下端双立管旁洗烘家政柜） ===== -->
+      <circle cx="372" cy="230" r="7" fill="rgba(166, 214, 179, 0.5)"/>
+      <rect x="346" y="242" width="28" height="18" rx="5"/>
+      <!-- 顶装电动晾衣架 -->
+      <rect x="346" y="298" width="28" height="38" rx="2" fill="none" stroke-dasharray="3,2" stroke-width="0.7"/>
+      <line x1="354" y1="302" x2="354" y2="332" stroke-width="0.6"/>
+      <line x1="366" y1="302" x2="366" y2="332" stroke-width="0.6"/>
+      <text x="360" y="320" class="fp-furn-label">晾衣区</text>
+      <!-- 下端双立管旁：洗烘一体 + 家政柜 -->
+      <rect x="354" y="344" width="32" height="46" rx="1.5" fill="${cabFill}"/>
+      <circle cx="370" cy="358" r="7.5" fill="#FFFFFF"/>
+      <text x="370" y="379" class="fp-furn-label">洗烘/柜</text>
 
-      <!-- ===== 8. 公卫（浴室柜 + 马桶 + 淋浴房） ===== -->
-      <rect x="111" y="197" width="38" height="15" rx="1.5" fill="${cabFill}"/>
-      <ellipse cx="130" cy="204.5" rx="9" ry="5" fill="#FFFFFF"/>
-      <!-- 马桶 -->
-      <rect x="111" y="220" width="7" height="14" rx="1"/>
-      <ellipse cx="124" cy="227" rx="7" ry="5.5"/>
-      <!-- 淋浴房与地漏交叉线 -->
-      <rect x="128" y="252" width="39" height="37" fill="rgba(230,243,242,0.45)" stroke-dasharray="2,2"/>
-      <line x1="132" y1="256" x2="163" y2="285" stroke-width="0.5" opacity="0.5"/>
-      <line x1="163" y1="256" x2="132" y2="285" stroke-width="0.5" opacity="0.5"/>
+      <!-- ===== 8. 公卫（120..172, 224..324；门在顶部右侧 146..170） ===== -->
+      <!-- 左上浴室柜 -->
+      <rect x="123" y="227" width="21" height="26" rx="1.5" fill="${cabFill}"/>
+      <ellipse cx="133.5" cy="240" rx="5.5" ry="8" fill="#FFFFFF"/>
+      <!-- 中左靠窗马桶 -->
+      <rect x="123" y="260" width="7" height="14" rx="1"/>
+      <ellipse cx="136" cy="267" rx="6.5" ry="5.5"/>
+      <!-- 底部干湿分离淋浴区（避开左下管道井） -->
+      <rect x="136" y="286" width="33" height="35" fill="rgba(230,243,242,0.5)" stroke-dasharray="2,2"/>
+      <line x1="140" y1="290" x2="165" y2="317" stroke-width="0.5" opacity="0.5"/>
+      <line x1="165" y1="290" x2="140" y2="317" stroke-width="0.5" opacity="0.5"/>
 
-      <!-- ===== 9. 主卫（左淋浴 + 中智能马桶 + 右浴室柜） ===== -->
-      <rect x="49" y="295" width="38" height="65" fill="rgba(230,243,242,0.45)" stroke-dasharray="2,2"/>
-      <line x1="53" y1="299" x2="83" y2="356" stroke-width="0.5" opacity="0.5"/>
-      <line x1="83" y1="299" x2="53" y2="356" stroke-width="0.5" opacity="0.5"/>
-      <!-- 马桶 -->
-      <rect x="97" y="295" width="16" height="7" rx="1"/>
-      <ellipse cx="105" cy="309" rx="6.5" ry="8"/>
-      <!-- 浴室柜 -->
-      <rect x="122" y="295" width="39" height="17" rx="1.5" fill="${cabFill}"/>
-      <ellipse cx="141.5" cy="303.5" rx="10" ry="5" fill="#FFFFFF"/>
+      <!-- ===== 9. 主卫（58..160, 324..392；门在底部中偏左 92..118） ===== -->
+      <!-- 左侧靠窗独立淋浴房 -->
+      <rect x="61" y="327" width="29" height="62" fill="rgba(230,243,242,0.5)" stroke-dasharray="2,2"/>
+      <line x1="65" y1="331" x2="86" y2="385" stroke-width="0.5" opacity="0.5"/>
+      <line x1="86" y1="331" x2="65" y2="385" stroke-width="0.5" opacity="0.5"/>
+      <!-- 顶中智能马桶 -->
+      <rect x="99" y="327" width="16" height="7" rx="1"/>
+      <ellipse cx="107" cy="341" rx="6.5" ry="8"/>
+      <!-- 右侧长浴室柜 -->
+      <rect x="126" y="327" width="31" height="58" rx="1.5" fill="${cabFill}"/>
+      <ellipse cx="141.5" cy="356" rx="7" ry="12" fill="#FFFFFF"/>
 
-      <!-- ===== 10. 主卧（1.8m床 + 双床头柜 + 右墙满墙大衣柜 + 梳妆台 + 飘窗） ===== -->
-      <!-- 床头柜上/下 -->
-      <rect x="50" y="392" width="15" height="14" rx="1.5" fill="${cabFill}"/>
-      <rect x="50" y="482" width="15" height="14" rx="1.5" fill="${cabFill}"/>
-      <!-- 1.8m 主卧大床 -->
-      <rect x="50" y="409" width="76" height="70" rx="2.5"/>
-      <rect x="53" y="415" width="14" height="24" rx="2"/>
-      <rect x="53" y="447" width="14" height="24" rx="2"/>
-      <line x1="76" y1="409" x2="76" y2="479" stroke-dasharray="2.5,2"/>
-      <text x="98" y="447" class="fp-furn-label">1.8m大床</text>
-      <!-- 右侧整面大衣柜 -->
-      <rect x="169" y="374" width="19" height="122" rx="1" fill="${cabFill}" stroke-dasharray="3,1.5"/>
-      <line x1="169" y1="404" x2="188" y2="404" stroke-width="0.6"/>
-      <line x1="169" y1="435" x2="188" y2="435" stroke-width="0.6"/>
-      <line x1="169" y1="465" x2="188" y2="465" stroke-width="0.6"/>
-      <text x="178.5" y="438" class="fp-furn-label" transform="rotate(-90 178.5 438)">满墙大衣柜</text>
+      <!-- ===== 10. 主卧（58..186, 392..592；门在右上过道 186, 396..432） ===== -->
+      <rect x="62" y="440" width="14" height="14" rx="1.5" fill="${cabFill}"/>
+      <rect x="62" y="528" width="14" height="14" rx="1.5" fill="${cabFill}"/>
+      <!-- 1.8m 双人床 -->
+      <rect x="62" y="457" width="74" height="68" rx="2.5"/>
+      <rect x="65" y="463" width="13" height="23" rx="2"/>
+      <rect x="65" y="494" width="13" height="23" rx="2"/>
+      <line x1="87" y1="457" x2="87" y2="525" stroke-dasharray="2.5,2"/>
+      <text x="108" y="494" class="fp-furn-label">1.8m大床</text>
+      <!-- 右侧满墙大衣柜（完全避开右上主卧门） -->
+      <rect x="166" y="440" width="18" height="114" rx="1" fill="${cabFill}" stroke-dasharray="3,1.5"/>
+      <line x1="166" y1="469" x2="184" y2="469" stroke-width="0.6"/>
+      <line x1="166" y1="498" x2="184" y2="498" stroke-width="0.6"/>
+      <line x1="166" y1="526" x2="184" y2="526" stroke-width="0.6"/>
+      <text x="175" y="499" class="fp-furn-label" transform="rotate(-90 175 499)">满墙大衣柜</text>
       <!-- 靠飘窗梳妆台 -->
-      <rect x="130" y="484" width="34" height="15" rx="1.5" fill="${cabFill}"/>
-      <text x="147" y="494" class="fp-furn-label">梳妆台</text>
+      <rect x="130" y="538" width="32" height="15" rx="1.5" fill="${cabFill}"/>
+      <text x="146" y="548" class="fp-furn-label">梳妆台</text>
 
-      <!-- ===== 11. 下中次卧（顶部衣柜 + 1.5m床 + 书桌 + 飘窗） ===== -->
-      <rect x="193" y="382" width="46" height="14" rx="1" fill="${cabFill}" stroke-dasharray="3,1.5"/>
-      <text x="216" y="391.5" class="fp-furn-label">衣柜</text>
+      <!-- ===== 11. 下中次卧（186..278, 436..592；门在顶部右侧 242..274） ===== -->
+      <rect x="189" y="439" width="48" height="15" rx="1" fill="${cabFill}" stroke-dasharray="3,1.5"/>
+      <text x="213" y="449" class="fp-furn-label">衣柜</text>
+      <rect x="189" y="462" width="14" height="14" rx="1.5" fill="${cabFill}"/>
       <!-- 1.5m 床 -->
-      <rect x="193" y="432" width="52" height="60" rx="2"/>
-      <rect x="196" y="436" width="12" height="21" rx="2"/>
-      <rect x="196" y="463" width="12" height="21" rx="2"/>
-      <line x1="214" y1="432" x2="214" y2="492" stroke-dasharray="2,2"/>
-      <text x="229" y="465" class="fp-furn-label">1.5m床</text>
-      <!-- 床头柜 & 靠窗小桌 -->
-      <rect x="193" y="414" width="14" height="14" rx="1.5" fill="${cabFill}"/>
-      <rect x="256" y="460" width="17" height="38" rx="1.5" fill="${cabFill}"/>
-      <text x="264.5" y="481" class="fp-furn-label" transform="rotate(-90 264.5 481)">书桌</text>
+      <rect x="189" y="480" width="54" height="64" rx="2"/>
+      <rect x="192" y="484" width="12" height="22" rx="2"/>
+      <rect x="192" y="514" width="12" height="22" rx="2"/>
+      <line x1="210" y1="480" x2="210" y2="544" stroke-dasharray="2,2"/>
+      <text x="226" y="515" class="fp-furn-label">1.5m床</text>
+      <!-- 右侧靠飘窗书桌 -->
+      <rect x="258" y="508" width="17" height="44" rx="1.5" fill="${cabFill}"/>
+      <text x="266.5" y="532" class="fp-furn-label" transform="rotate(-90 266.5 532)">书桌</text>
 
-      <!-- ===== 12. 右下次卧（头朝上1.5m床 + 左墙衣柜 + 右窗书桌 + 小阳台） ===== -->
-      <!-- 左墙衣柜 -->
-      <rect x="279" y="386" width="17" height="84" rx="1" fill="${cabFill}" stroke-dasharray="3,1.5"/>
-      <text x="287.5" y="430" class="fp-furn-label" transform="rotate(-90 287.5 430)">衣柜</text>
-      <!-- 头朝上 1.5m 床（背靠客厅实墙，面朝小阳台） -->
-      <rect x="303" y="368" width="50" height="64" rx="2"/>
-      <rect x="308" y="371" width="18" height="12" rx="2"/>
-      <rect x="330" y="371" width="18" height="12" rx="2"/>
-      <line x1="303" y1="391" x2="353" y2="391" stroke-dasharray="2,2"/>
-      <text x="328" y="413" class="fp-furn-label">1.5m床</text>
+      <!-- ===== 12. 右下次卧 + 小阳台（278..390, 396..592；门在左上 278, 404..434） ===== -->
+      <!-- 左墙衣柜（完全避开左上门洞） -->
+      <rect x="281" y="442" width="17" height="84" rx="1" fill="${cabFill}" stroke-dasharray="3,1.5"/>
+      <text x="289.5" y="486" class="fp-furn-label" transform="rotate(-90 289.5 486)">衣柜</text>
+      <!-- 头朝上 1.5m 床 -->
+      <rect x="312" y="400" width="52" height="64" rx="2"/>
+      <rect x="317" y="403" width="19" height="12" rx="2"/>
+      <rect x="340" y="403" width="19" height="12" rx="2"/>
+      <line x1="312" y1="423" x2="364" y2="423" stroke-dasharray="2,2"/>
+      <text x="338" y="445" class="fp-furn-label">1.5m床</text>
       <!-- 床头柜 & 右窗书桌 -->
-      <rect x="356" y="368" width="15" height="15" rx="1.5" fill="${cabFill}"/>
-      <rect x="356" y="436" width="15" height="42" rx="1.5" fill="${cabFill}"/>
-      <text x="363.5" y="459" class="fp-furn-label" transform="rotate(-90 363.5 459)">书桌</text>
-      <!-- 小阳台花架/休闲椅 -->
-      <rect x="281" y="504" width="32" height="24" rx="2" fill="${cabFill}"/>
-      <text x="297" y="518.5" class="fp-furn-label">花架/柜</text>
-      <circle cx="348" cy="520" r="8" fill="rgba(166, 214, 179, 0.45)"/>
+      <rect x="368" y="400" width="18" height="15" rx="1.5" fill="${cabFill}"/>
+      <rect x="368" y="470" width="18" height="44" rx="1.5" fill="${cabFill}"/>
+      <text x="377" y="494" class="fp-furn-label" transform="rotate(-90 377 494)">书桌</text>
+      <!-- 独立小阳台花架/矮柜 + 绿植 -->
+      <rect x="283" y="556" width="38" height="26" rx="2" fill="${cabFill}"/>
+      <text x="302" y="571.5" class="fp-furn-label">花架/矮柜</text>
+      <circle cx="364" cy="570" r="9" fill="rgba(166, 214, 179, 0.48)"/>
     </g>
   `;
 }
@@ -537,141 +536,212 @@ function buildFurnitureSvg() {
 function renderFloorplanSvg() {
   const svg = $('floorplanSvg');
 
+  // 1. 无缝房间底色层（零白隙）
   const zonesFillSvg = FLOORPLAN_ZONES.map((z) => {
     const isActive = z.stageId === state.currentStageId;
     const fill = getZoneFill(z.stageId);
-    const stroke = isActive ? '#0F6E6E' : '#BFB9AA';
-    const strokeW = isActive ? 2.6 : 1;
     return `
-      <rect
+      <path
         class="fp-zone"
         data-stage="${z.stageId}"
-        x="${z.x}" y="${z.y}" width="${z.w}" height="${z.h}"
-        rx="3"
+        d="${z.path}"
         fill="${fill}"
-        stroke="${stroke}"
-        stroke-width="${strokeW}"
+        stroke="${isActive ? '#0F6E6E' : 'none'}"
+        stroke-width="${isActive ? 2.2 : 0}"
+        stroke-linejoin="miter"
       />
     `;
   }).join('');
 
+  // 2. 房间名称与照片数标签
   const labelsSvg = FLOORPLAN_ZONES.map((z) => {
     const lines = z.label.split('\n');
-    const cx = z.labelX || (z.x + z.w / 2);
-    const cy = z.labelY || (z.y + z.h / 2);
+    const cx = z.labelX;
+    const cy = z.labelY;
     const m = getStageMetrics(z.stageId);
     const labelTspans = lines
       .map((line, i) => `<tspan x="${cx}" dy="${i === 0 ? 0 : 13}">${escapeHtml(line)}</tspan>`)
       .join('');
-    const showCount = z.h >= 58;
-    const halo = 'paint-order="stroke" stroke="rgba(255,255,255,0.88)" stroke-width="3.2" stroke-linejoin="round"';
+    const halo = 'paint-order="stroke" stroke="rgba(255,255,255,0.9)" stroke-width="3.2" stroke-linejoin="round"';
     return `
       <g style="pointer-events:none;">
         <text x="${cx}" y="${cy}" class="fp-label" ${halo}>${labelTspans}</text>
-        ${showCount ? `<text x="${cx}" y="${cy + lines.length * 13 + 1}" class="fp-sub" ${halo}>${m.photoCount}图</text>` : ''}
+        ${z.showCount ? `<text x="${cx}" y="${cy + lines.length * 13 + 1}" class="fp-sub" ${halo}>${m.photoCount}图</text>` : ''}
       </g>
     `;
   }).join('');
 
   svg.innerHTML = `
-    <rect x="0" y="0" width="440" height="600" rx="12" fill="#FCFBF8" />
+    <rect x="0" y="0" width="460" height="640" rx="12" fill="#FCFBF8" />
 
-    <!-- 四边工程总尺寸标注线（与原图 7500 / 9200 / 15150 一一对应） -->
+    <!-- 四边工程总尺寸标注线（严格对应原图 7500 / 9200 / 15150） -->
     <g stroke="#52606D" stroke-width="0.95" fill="none" style="pointer-events:none;">
-      <!-- 上方总宽 7500mm (7.50m)：x=118..384 -->
-      <line x1="118" y1="20" x2="118" y2="45" stroke-dasharray="2,2" opacity="0.7"/>
-      <line x1="384" y1="20" x2="384" y2="71" stroke-dasharray="2,2" opacity="0.7"/>
-      <line x1="114" y1="26" x2="388" y2="26"/>
-      <line x1="114" y1="30" x2="122" y2="22" stroke-width="1.3"/>
-      <line x1="380" y1="30" x2="388" y2="22" stroke-width="1.3"/>
-      <text x="251" y="19" class="fp-dim-text">7500 mm（上宽 7.50m）</text>
+      <!-- 上方总宽 7500mm (7.50m)：x=120..390 -->
+      <line x1="120" y1="18" x2="120" y2="42" stroke-dasharray="2,2" opacity="0.7"/>
+      <line x1="390" y1="18" x2="390" y2="80" stroke-dasharray="2,2" opacity="0.7"/>
+      <line x1="116" y1="24" x2="394" y2="24"/>
+      <line x1="116" y1="28" x2="124" y2="20" stroke-width="1.3"/>
+      <line x1="386" y1="28" x2="394" y2="20" stroke-width="1.3"/>
+      <text x="255" y="16" class="fp-dim-text">7500 mm（上宽 7.50m）</text>
 
-      <!-- 下方总宽 9200mm (9.20m)：x=56..384 -->
-      <line x1="56" y1="552" x2="56" y2="578" stroke-dasharray="2,2" opacity="0.7"/>
-      <line x1="384" y1="552" x2="384" y2="578" stroke-dasharray="2,2" opacity="0.7"/>
-      <line x1="52" y1="572" x2="388" y2="572"/>
-      <line x1="52" y1="576" x2="60" y2="568" stroke-width="1.3"/>
-      <line x1="380" y1="576" x2="388" y2="568" stroke-width="1.3"/>
-      <text x="220" y="588" class="fp-dim-text">9200 mm（下宽 9.20m · 双飘窗 + 小阳台）</text>
+      <!-- 下方总宽 9200mm (9.20m)：x=58..390 -->
+      <line x1="58" y1="596" x2="58" y2="622" stroke-dasharray="2,2" opacity="0.7"/>
+      <line x1="390" y1="596" x2="390" y2="622" stroke-dasharray="2,2" opacity="0.7"/>
+      <line x1="54" y1="614" x2="394" y2="614"/>
+      <line x1="54" y1="618" x2="62" y2="610" stroke-width="1.3"/>
+      <line x1="386" y1="618" x2="394" y2="610" stroke-width="1.3"/>
+      <text x="224" y="631" class="fp-dim-text">9200 mm（下宽 9.20m · 双飘窗 + 独立小阳台）</text>
 
-      <!-- 左侧总进深 15150mm (15.15m)：y=50..548 -->
-      <line x1="20" y1="50" x2="113" y2="50" stroke-dasharray="2,2" opacity="0.55"/>
-      <line x1="20" y1="548" x2="52" y2="548" stroke-dasharray="2,2" opacity="0.7"/>
-      <line x1="26" y1="46" x2="26" y2="552"/>
-      <line x1="22" y1="54" x2="30" y2="46" stroke-width="1.3"/>
-      <line x1="22" y1="552" x2="30" y2="544" stroke-width="1.3"/>
-      <text x="17" y="299" class="fp-dim-text" transform="rotate(-90 17 299)">15150 mm（总进深 15.15m）</text>
+      <!-- 左侧总进深 15150mm (15.15m)：y=46..592 -->
+      <line x1="20" y1="46" x2="115" y2="46" stroke-dasharray="2,2" opacity="0.55"/>
+      <line x1="20" y1="592" x2="54" y2="592" stroke-dasharray="2,2" opacity="0.7"/>
+      <line x1="26" y1="42" x2="26" y2="596"/>
+      <line x1="22" y1="50" x2="30" y2="42" stroke-width="1.3"/>
+      <line x1="22" y1="596" x2="30" y2="588" stroke-width="1.3"/>
+      <text x="17" y="319" class="fp-dim-text" transform="rotate(-90 17 319)">15150 mm（总进深 15.15m）</text>
 
-      <!-- 右侧总进深 15150mm (15.15m)：y=50..548 -->
-      <line x1="388" y1="50" x2="418" y2="50" stroke-dasharray="2,2" opacity="0.55"/>
-      <line x1="388" y1="548" x2="418" y2="548" stroke-dasharray="2,2" opacity="0.7"/>
-      <line x1="412" y1="46" x2="412" y2="552"/>
-      <line x1="408" y1="54" x2="416" y2="46" stroke-width="1.3"/>
-      <line x1="408" y1="552" x2="416" y2="544" stroke-width="1.3"/>
-      <text x="424" y="299" class="fp-dim-text" transform="rotate(90 424 299)">15150 mm（15.15m）</text>
+      <!-- 右侧总进深 15150mm (15.15m)：y=46..592 -->
+      <line x1="394" y1="46" x2="434" y2="46" stroke-dasharray="2,2" opacity="0.55"/>
+      <line x1="394" y1="592" x2="434" y2="592" stroke-dasharray="2,2" opacity="0.7"/>
+      <line x1="426" y1="42" x2="426" y2="596"/>
+      <line x1="422" y1="50" x2="430" y2="42" stroke-width="1.3"/>
+      <line x1="422" y1="596" x2="430" y2="588" stroke-width="1.3"/>
+      <text x="438" y="319" class="fp-dim-text" transform="rotate(90 438 319)">15150 mm（15.15m）</text>
     </g>
 
-    <!-- 房间点击底色层 -->
+    <!-- 1. 无缝房间点击底色层 -->
     ${zonesFillSvg}
 
-    <!-- 精细家具与柜体参考层（相对原坐标平移 +10, +10 留出标尺边距） -->
-    ${state.showFurniture ? `<g transform="translate(10, 10)">${buildFurnitureSvg()}</g>` : ''}
+    <!-- 2. 精细家具与柜体参考层 -->
+    ${state.showFurniture ? buildFurnitureSvg() : ''}
 
-    <!-- 建筑结构细节层（飘窗、阳台、立管、烟道、门窗、剪力墙） -->
-    <g transform="translate(10, 10)" style="pointer-events:none;">
-      <!-- 入户门外开弧线 -->
-      <path d="M 108 158 A 30 30 0 0 0 78 188 L 108 188" fill="none" stroke="#0F6E6E" stroke-width="1.8" stroke-dasharray="3,2"/>
-      <text x="58" y="177" class="fp-sub" fill="#0F6E6E" font-weight="700">入户门</text>
-
-      <!-- 室内门开启弧线示意 -->
-      <path d="M 184 152 A 24 24 0 0 1 208 128 L 208 152" fill="none" stroke="#8C8678" stroke-width="0.9" stroke-dasharray="2,2"/>
-      <path d="M 170 202 A 22 22 0 0 0 148 224 L 170 224" fill="none" stroke="#8C8678" stroke-width="0.9" stroke-dasharray="2,2"/>
-      <path d="M 106 364 A 22 22 0 0 1 128 342 L 128 364" fill="none" stroke="#8C8678" stroke-width="0.9" stroke-dasharray="2,2"/>
-      <path d="M 244 380 A 24 24 0 0 0 268 404 L 268 380" fill="none" stroke="#8C8678" stroke-width="0.9" stroke-dasharray="2,2"/>
-
-      <!-- 双线外窗示意 -->
-      <g stroke="#0F6E6E" stroke-width="2.4" opacity="0.65">
-        <line x1="126" y1="40" x2="194" y2="40"/>
-        <line x1="236" y1="66" x2="296" y2="66"/>
-        <line x1="108" y1="226" x2="108" y2="262"/>
-        <line x1="54" y1="292" x2="94" y2="292"/>
-        <line x1="374" y1="392" x2="374" y2="458"/>
+    <!-- 3. 真实墙体、所有门洞/开启方向、厨房推拉门、外窗、立管与剪力墙 -->
+    <g style="pointer-events:none;">
+      <!-- 常规非承重隔墙与外墙（严格按原图留出门洞） -->
+      <g stroke="#424D57" stroke-width="2.4" fill="none" stroke-linecap="square">
+        <!-- 上方次卧底墙（含电箱墙与门垛，门洞在 184..216） -->
+        <path d="M 120 176 H 184 V 184 M 216 184 H 222"/>
+        <!-- 上方次卧与厨房隔墙（含厨房门垛） -->
+        <path d="M 222 84 V 188 H 228"/>
+        <!-- 厨房北墙（留窗洞 244..304）与设备平台顶/底/右边框 -->
+        <path d="M 222 84 H 244 M 304 84 H 390 M 330 216 H 390"/>
+        <!-- 左侧外墙：公卫外墙（留窗洞 256..292）与主卫/主卧外墙 -->
+        <path d="M 120 220 V 256 M 120 292 V 324 M 58 324 H 70 M 106 324 H 160 M 58 324 V 502"/>
+        <!-- 公卫内部墙：顶墙左段（门洞在顶部右侧 146..170），右墙整面封闭无门！ -->
+        <path d="M 120 224 H 146 M 172 224 V 324"/>
+        <!-- 主卫底墙（门洞在中偏左 92..118） -->
+        <path d="M 58 392 H 92 M 118 392 H 168 V 398"/>
+        <!-- 客厅下方实墙（含右下次卧门垛，左留过道 168..218） -->
+        <path d="M 218 396 H 330 M 278 396 V 404"/>
+        <!-- 主卧 / 下中次卧 隔墙与下中次卧顶墙（门洞在顶部右侧 242..274） -->
+        <path d="M 186 436 V 592 M 186 436 H 242 M 274 436 H 278 V 532"/>
+        <!-- 下方飘窗外框与小阳台底外框 -->
+        <path d="M 84 558 H 278 M 84 558 V 592 H 390 V 532"/>
+        <!-- 右侧长阳台外栏杆/窗框 -->
+        <path d="M 390 216 V 396"/>
       </g>
-      <!-- 阳台推拉门轨道线 -->
-      <line x1="316" y1="176" x2="316" y2="350" stroke="#0F6E6E" stroke-width="2" stroke-dasharray="6,3" opacity="0.7"/>
-      <line x1="280" y1="486" x2="370" y2="486" stroke="#0F6E6E" stroke-width="2" stroke-dasharray="6,3" opacity="0.7"/>
+
+      <!-- 主要承重黑剪力墙（严格复刻原图粗黑实心墙） -->
+      <g stroke="#1B232A" stroke-width="5" fill="none" stroke-linecap="square">
+        <!-- 上方次卧左上/右上黑墙 -->
+        <path d="M 120 176 V 46 H 142 M 198 46 H 222 V 84"/>
+        <!-- 厨房/设备平台右黑墙 -->
+        <path d="M 308 84 H 330 V 154"/>
+        <!-- 主卫右黑 L 墙 -->
+        <path d="M 172 324 H 160 V 392"/>
+        <!-- 客厅右下与长阳台底黑 L 墙 -->
+        <path d="M 330 376 V 396 H 390 V 422"/>
+        <!-- 右下次卧右下黑墙 & 小阳台左黑墙 -->
+        <path d="M 390 488 V 532 H 372 M 278 564 V 532 H 298"/>
+        <!-- 主卧左下黑墙 -->
+        <path d="M 58 502 V 558 H 84"/>
+      </g>
+
+      <!-- 外窗玻璃双线（青绿色） -->
+      <g stroke="#0F6E6E" stroke-width="2.6" opacity="0.72">
+        <line x1="144" y1="46" x2="196" y2="46"/>
+        <line x1="244" y1="84" x2="306" y2="84"/>
+        <line x1="120" y1="256" x2="120" y2="292"/>
+        <line x1="70" y1="324" x2="106" y2="324"/>
+        <line x1="390" y1="424" x2="390" y2="486"/>
+        <line x1="84" y1="592" x2="278" y2="592"/>
+        <line x1="298" y1="592" x2="390" y2="592"/>
+        <line x1="390" y1="218" x2="390" y2="394"/>
+      </g>
       <!-- 设备平台外百叶 -->
-      <line x1="374" y1="72" x2="374" y2="164" stroke="#52606D" stroke-width="2" stroke-dasharray="2,2"/>
+      <line x1="390" y1="90" x2="390" y2="212" stroke="#52606D" stroke-width="2.4" stroke-dasharray="3,2"/>
+
+      <!-- ===== 全部 11 处真实门洞与开启方向（1:1 对齐原图！） ===== -->
+      <g stroke="#0F6E6E" fill="none">
+        <!-- 1. 入户门（左侧外开：铰链在下方 218，门扇向左外开，弧线向上扫至 184） -->
+        <line x1="120" y1="218" x2="86" y2="218" stroke-width="1.8"/>
+        <path d="M 86 218 A 34 34 0 0 1 120 184" stroke-width="1.3" stroke-dasharray="3,2"/>
+        <text x="72" y="204" class="fp-sub" fill="#0F6E6E" font-weight="700">入户门</text>
+
+        <!-- 2. 上方次卧门（底部右侧 184..216，向上内开） -->
+        <line x1="216" y1="176" x2="216" y2="146" stroke-width="1.4"/>
+        <path d="M 186 176 A 30 30 0 0 1 216 146" stroke-width="1" stroke-dasharray="2.5,2"/>
+
+        <!-- 3. 厨房三联动玻璃推拉门（明确画在 y=188 之间，带门标！） -->
+        <line x1="226" y1="186" x2="328" y2="186" stroke-width="1.4" opacity="0.8"/>
+        <line x1="226" y1="190" x2="328" y2="190" stroke-width="1.4" opacity="0.8"/>
+        <line x1="258" y1="184" x2="296" y2="184" stroke-width="2"/>
+        <text x="277" y="180" class="fp-furn-label" fill="#0F6E6E" paint-order="stroke" stroke="#FCFBF8" stroke-width="2.5">厨房玻璃推拉门</text>
+
+        <!-- 4. 厨房/餐厅通往设备平台检修门/窗（x=330, y=156..214） -->
+        <line x1="328.5" y1="156" x2="328.5" y2="214" stroke-width="1.2" stroke-dasharray="4,2"/>
+        <line x1="331.5" y1="156" x2="331.5" y2="214" stroke-width="1.2" stroke-dasharray="4,2"/>
+
+        <!-- 5. 公卫门（顶部右侧 146..170，向下内开进公卫！） -->
+        <line x1="170" y1="224" x2="170" y2="248" stroke-width="1.4"/>
+        <path d="M 146 224 A 24 24 0 0 0 170 248" stroke-width="1" stroke-dasharray="2.5,2"/>
+
+        <!-- 6. 主卫门（底部中偏左 92..118，向上内开进主卫！） -->
+        <line x1="118" y1="392" x2="118" y2="366" stroke-width="1.4"/>
+        <path d="M 92 392 A 26 26 0 0 1 118 366" stroke-width="1" stroke-dasharray="2.5,2"/>
+
+        <!-- 7. 主卧门（过道左侧 186, y=398..430，向左内开进主卧） -->
+        <line x1="186" y1="430" x2="156" y2="430" stroke-width="1.4"/>
+        <path d="M 186 400 A 30 30 0 0 0 156 430" stroke-width="1" stroke-dasharray="2.5,2"/>
+
+        <!-- 8. 下中次卧门（顶部右侧 242..274，向下内开进卧室） -->
+        <line x1="274" y1="436" x2="274" y2="466" stroke-width="1.4"/>
+        <path d="M 244 436 A 30 30 0 0 0 274 466" stroke-width="1" stroke-dasharray="2.5,2"/>
+
+        <!-- 9. 右下次卧门（左侧上方 x=278, y=404..434，向右内开进卧室） -->
+        <line x1="278" y1="404" x2="306" y2="404" stroke-width="1.4"/>
+        <path d="M 278 432 A 28 28 0 0 0 306 404" stroke-width="1" stroke-dasharray="2.5,2"/>
+
+        <!-- 10. 右侧长阳台落地推拉门（x=330, y=220..374） -->
+        <line x1="328.5" y1="220" x2="328.5" y2="374" stroke-width="1.3"/>
+        <line x1="331.5" y1="220" x2="331.5" y2="374" stroke-width="1.3"/>
+        <line x1="330" y1="276" x2="330" y2="324" stroke-width="2.4"/>
+
+        <!-- 11. 右下小阳台落地推拉门（y=532, x=298..372） -->
+        <line x1="298" y1="530.5" x2="372" y2="530.5" stroke-width="1.3"/>
+        <line x1="298" y1="533.5" x2="372" y2="533.5" stroke-width="1.3"/>
+        <line x1="322" y1="532" x2="352" y2="532" stroke-width="2.4"/>
+      </g>
 
       <!-- 设备平台方形烟道/立管 -->
-      <rect x="319" y="76" width="16" height="16" fill="#FFFFFF" stroke="#1B232A" stroke-width="1.2"/>
-      <circle cx="327" cy="84" r="4" fill="none" stroke="#1B232A" stroke-width="1"/>
+      <rect x="333" y="96" width="16" height="16" fill="#FFFFFF" stroke="#1B232A" stroke-width="1.2"/>
+      <circle cx="341" cy="104" r="4" fill="none" stroke="#1B232A" stroke-width="1"/>
 
       <!-- 右侧长阳台下端双立管/地漏 -->
-      <circle cx="324" cy="354" r="3.8" fill="#FFFFFF" stroke="#0F6E6E" stroke-width="1.4"/>
-      <circle cx="334" cy="354" r="3.8" fill="#FFFFFF" stroke="#0F6E6E" stroke-width="1.4"/>
+      <circle cx="338" cy="386" r="3.8" fill="#FFFFFF" stroke="#0F6E6E" stroke-width="1.4"/>
+      <circle cx="348" cy="386" r="3.8" fill="#FFFFFF" stroke="#0F6E6E" stroke-width="1.4"/>
 
-      <!-- 公卫下角管道井 -->
-      <rect x="109" y="268" width="14" height="23" fill="#DEDAD0" stroke="#52606D" stroke-width="1"/>
+      <!-- 公卫左下角管道井 -->
+      <rect x="122" y="298" width="12" height="24" fill="#DEDAD0" stroke="#52606D" stroke-width="1"/>
 
-      <!-- 飘窗分隔线与标注 -->
-      <line x1="52" y1="506" x2="188" y2="506" stroke="#8C8678" stroke-width="1.2" stroke-dasharray="4,2"/>
-      <text x="120" y="525" class="fp-sub">主卧飘窗</text>
-      <line x1="192" y1="506" x2="274" y2="506" stroke="#8C8678" stroke-width="1.2" stroke-dasharray="4,2"/>
-      <text x="233" y="525" class="fp-sub">次卧飘窗</text>
-      <!-- 下方飘窗外框玻璃 -->
-      <line x1="56" y1="538" x2="274" y2="538" stroke="#0F6E6E" stroke-width="2.6" opacity="0.65"/>
-
-      <!-- 右下小阳台右上角立管/地漏与标注 -->
-      <circle cx="364" cy="496" r="3.8" fill="#FFFFFF" stroke="#0F6E6E" stroke-width="1.4"/>
-      <text x="328" y="502" class="fp-sub">小阳台</text>
-
-      <!-- 主要承重黑剪力墙 -->
-      <path d="M 108 40 L 126 40 M 194 40 L 212 40 L 212 66 M 108 40 L 108 152 M 316 66 L 316 114 M 316 364 L 374 364 M 374 364 L 374 392 M 374 458 L 374 486 M 46 364 L 46 506 L 56 506 M 164 292 L 164 364 M 276 486 L 276 538"
-        fill="none" stroke="#1B232A" stroke-width="3.2" stroke-linecap="square"/>
+      <!-- 飘窗与小阳台内标注 -->
+      <text x="134" y="578" class="fp-sub">主卧飘窗</text>
+      <text x="232" y="578" class="fp-sub">次卧飘窗</text>
+      <circle cx="380" cy="542" r="3.8" fill="#FFFFFF" stroke="#0F6E6E" stroke-width="1.4"/>
+      <text x="336" y="549" class="fp-sub">小阳台</text>
     </g>
 
-    <!-- 房间名称与照片数标签（最顶层带白色描边防遮挡） -->
+    <!-- 4. 房间名称与照片数标签（最顶层带白色描边防遮挡） -->
     ${labelsSvg}
   `;
 }

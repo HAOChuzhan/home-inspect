@@ -441,17 +441,107 @@ export const STAGES = [
   }
 ];
 
-// 精细交互式户型图分区（viewBox 0 0 440 600，留足四边工程尺寸标尺边距）
+// 精细交互式户型图无缝房间多边形（严格 1:1 复刻原图 7500/9200 × 15150 比例，零白隙，全门洞对齐）
+// 坐标系：viewBox 0 0 460 640，36px = 1m（X: 58..390=332px=9.2m, 上宽120..390=270px=7.5m, Y: 46..592=546px=15.15m）
 export const FLOORPLAN_ZONES = [
-  { id: 'z_nbed', stageId: 's1', label: '上方次卧', x: 118, y: 50, w: 104, h: 112, labelX: 162, labelY: 77 },
-  { id: 'z_entry', stageId: 's1', label: '玄关', x: 118, y: 162, w: 62, h: 42, labelY: 193 },
-  { id: 'z_kitchen', stageId: 's2', label: '厨房', x: 222, y: 76, w: 104, h: 102, labelX: 278, labelY: 132 },
-  { id: 'z_equip', stageId: 's2', label: '设备\n平台', x: 326, y: 76, w: 58, h: 104, labelY: 142 },
-  { id: 'z_living', stageId: 's3', label: '餐客厅', x: 180, y: 178, w: 146, h: 196, labelX: 258, labelY: 256 },
-  { id: 'z_rbalc', stageId: 's3', label: '右侧\n长阳台', x: 326, y: 180, w: 58, h: 194, labelY: 245 },
-  { id: 'z_pbath', stageId: 's4', label: '公卫', x: 118, y: 204, w: 62, h: 98, labelX: 156, labelY: 246 },
-  { id: 'z_mbath', stageId: 's4', label: '主卫', x: 56, y: 302, w: 118, h: 72, labelX: 126, labelY: 344 },
-  { id: 'z_mbed', stageId: 's5', label: '主卧', x: 56, y: 374, w: 144, h: 174, labelX: 128, labelY: 396 },
-  { id: 'z_cbed', stageId: 's5', label: '下中次卧', x: 200, y: 390, w: 86, h: 158, labelX: 254, labelY: 422 },
-  { id: 'z_rbed', stageId: 's5', label: '右下次卧', x: 286, y: 374, w: 98, h: 174, labelX: 335, labelY: 462 }
+  {
+    id: 'z_nbed',
+    stageId: 's1',
+    label: '上方次卧',
+    path: 'M 120 46 H 222 V 176 H 120 Z',
+    labelX: 162,
+    labelY: 79,
+    showCount: true
+  },
+  {
+    id: 'z_entry',
+    stageId: 's1',
+    label: '玄关',
+    path: 'M 120 176 H 222 V 224 H 120 Z',
+    labelX: 158,
+    labelY: 208,
+    showCount: false
+  },
+  {
+    id: 'z_kitchen',
+    stageId: 's2',
+    label: '厨房',
+    path: 'M 222 84 H 330 V 188 H 222 Z',
+    labelX: 280,
+    labelY: 148,
+    showCount: true
+  },
+  {
+    id: 'z_equip',
+    stageId: 's2',
+    label: '设备\n平台',
+    path: 'M 330 84 H 390 V 216 H 330 Z',
+    labelX: 360,
+    labelY: 170,
+    showCount: true
+  },
+  {
+    id: 'z_living',
+    stageId: 's3',
+    label: '餐客厅',
+    // 无缝涵盖：餐厅 + 客厅 + 左侧入户过渡走廊 + 下方卧室过道（彻底消除白格）
+    path: 'M 222 188 H 330 V 396 H 278 V 436 H 186 V 392 H 160 V 324 H 172 V 224 H 222 Z',
+    labelX: 256,
+    labelY: 274,
+    showCount: true
+  },
+  {
+    id: 'z_rbalc',
+    stageId: 's3',
+    label: '右侧\n长阳台',
+    path: 'M 330 216 H 390 V 396 H 330 Z',
+    labelX: 360,
+    labelY: 268,
+    showCount: true
+  },
+  {
+    id: 'z_pbath',
+    stageId: 's4',
+    label: '公卫',
+    path: 'M 120 224 H 172 V 324 H 120 Z',
+    labelX: 155,
+    labelY: 264,
+    showCount: true
+  },
+  {
+    id: 'z_mbath',
+    stageId: 's4',
+    label: '主卫',
+    path: 'M 58 324 H 160 V 392 H 58 Z',
+    labelX: 109,
+    labelY: 368,
+    showCount: true
+  },
+  {
+    id: 'z_mbed',
+    stageId: 's5',
+    label: '主卧',
+    path: 'M 58 392 H 186 V 592 H 58 Z',
+    labelX: 118,
+    labelY: 420,
+    showCount: true
+  },
+  {
+    id: 'z_cbed',
+    stageId: 's5',
+    label: '下中次卧',
+    path: 'M 186 436 H 278 V 592 H 186 Z',
+    labelX: 244,
+    labelY: 462,
+    showCount: true
+  },
+  {
+    id: 'z_rbed',
+    stageId: 's5',
+    label: '右下次卧',
+    path: 'M 278 396 H 390 V 592 H 278 Z',
+    labelX: 334,
+    labelY: 486,
+    showCount: true
+  }
 ];
