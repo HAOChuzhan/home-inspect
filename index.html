@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0F6E6E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="验房采集" />
+  <title>新房开放日验房采集助手</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-main">
+      <div class="brand">
+        <div class="brand-title-row">
+          <h1>新房开放日验房采集</h1>
+          <span class="pill pill-offline" id="offlineBadge">本地离线存储</span>
+        </div>
+        <div class="stats-line" id="globalStats">加载中...</div>
+      </div>
+      <div class="topbar-actions">
+        <button class="icon-btn" id="btnToggleMap" type="button" title="户型导航">户型图</button>
+        <button class="icon-btn" id="btnOpenGuide" type="button" title="拍照铁律与工具">攻略</button>
+        <button class="icon-btn" id="btnOpenSettings" type="button" title="设置">设置</button>
+      </div>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="globalProgressFill" style="width: 0%"></div>
+    </div>
+    <nav class="stage-tabs" id="stageTabs" aria-label="验房阶段导航"></nav>
+  </header>
+
+  <main class="container">
+    <!-- 可折叠交互式户型图 -->
+    <section class="card map-card" id="floorplanSection">
+      <div class="card-head">
+        <div>
+          <h2>户型分区导航（点房间直达）</h2>
+          <p class="subtext">按图上“上、下、左、右”方位划分，颜色随拍照与标错实时更新</p>
+        </div>
+        <button class="text-btn" id="btnCollapseMap" type="button">收起</button>
+      </div>
+      <div class="map-wrap">
+        <svg id="floorplanSvg" viewBox="0 0 360 510" class="floorplan-svg" role="img" aria-label="交互式户型分区图"></svg>
+        <div class="map-legend">
+          <span><i class="dot dot-idle"></i>待拍</span>
+          <span><i class="dot dot-partial"></i>进行中</span>
+          <span><i class="dot dot-done"></i>已拍齐</span>
+          <span><i class="dot dot-issue"></i>标有问题</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 当前阶段头信息与筛选 -->
+    <section class="stage-banner" id="stageBanner"></section>
+
+    <div class="filter-bar" id="filterBar">
+      <button class="filter-chip active" data-filter="all" type="button">全部点位</button>
+      <button class="filter-chip" data-filter="todo" type="button">未拍照</button>
+      <button class="filter-chip" data-filter="issue" type="button">仅看有问题</button>
+    </div>
+
+    <!-- 拍摄点位列表 -->
+    <section class="slots-list" id="slotsList"></section>
+
+    <!-- 阶段 6 专属：实测净高与关键尺寸记录 -->
+    <section class="card measurements-card hidden" id="measurementsSection">
+      <div class="card-head">
+        <div>
+          <h2>实测净高与关键尺寸记录</h2>
+          <p class="subtext">自动保存，导出数据包时同步写入汇总报告</p>
+        </div>
+      </div>
+      <div class="measurements-grid" id="measurementsGrid"></div>
+      <div class="general-note-wrap">
+        <label class="field-label" for="generalNoteInput">全屋现场总备注（水压、气味、噪音、房修沟通要点等）</label>
+        <textarea id="generalNoteInput" rows="3" placeholder="例：客卫地漏排水稍慢，空调制冷 10 分钟正常无异响，已向现场管家登记整改单..."></textarea>
+      </div>
+    </section>
+
+    <!-- 添加自定义点位与阶段切换 -->
+    <div class="stage-footer-actions">
+      <button class="btn btn-outline btn-full" id="btnAddCustomSlot" type="button">＋ 本阶段新增临时问题点位</button>
+      <div class="stage-pager">
+        <button class="btn btn-ghost" id="btnPrevStage" type="button">← 上一阶段</button>
+        <button class="btn btn-primary" id="btnNextStage" type="button">下一阶段 →</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- 底部固定操作条 -->
+  <footer class="bottom-bar">
+    <div class="bottom-summary" id="bottomSummary">0 张照片 · 0 处问题</div>
+    <button class="btn btn-accent" id="btnOpenExport" type="button">📦 导出回流包</button>
+  </footer>
+
+  <!-- 导出回流弹窗 -->
+  <div class="modal-backdrop hidden" id="exportModal" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="exportTitle">导出验房数据包（回流校验）</h2>
+        <button class="close-btn" data-close="exportModal" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="export-notice">
+          所有照片均保存在你手机本地浏览器，从未上传云端。打包出的 ZIP 会按阶段文件夹和点位编号自动命名，附带文字汇总报告，回传给我即可逐项校验。
+        </div>
+        <div class="export-summary-box" id="exportSummaryBox"></div>
+        <div class="export-primary-actions">
+          <button class="btn btn-primary btn-full" id="btnExportAllZip" type="button">📦 一键导出全量 ZIP 包（含全部照片与报告）</button>
+          <button class="btn btn-outline btn-full" id="btnCopyReport" type="button">📋 复制文字版《现场问题快报》</button>
+        </div>
+        <div class="export-progress hidden" id="exportProgress">
+          <div class="export-progress-text" id="exportProgressText">正在打包...</div>
+          <div class="progress-track"><div class="progress-fill" id="exportProgressBar" style="width:0%"></div></div>
+          <button class="btn btn-outline btn-full hidden" id="btnShareLastZip" type="button" style="margin-top: 8px;">📤 系统分享刚生成的 ZIP（隔空投送 / 微信）</button>
+        </div>
+        <div class="batch-export-section">
+          <h3>按阶段分批导出（推荐发给我逐批校验）</h3>
+          <div class="batch-list" id="batchExportList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 拍照铁律与工具攻略弹窗 -->
+  <div class="modal-backdrop hidden" id="guideModal" role="dialog" aria-modal="true" aria-labelledby="guideTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="guideTitle">现场拍照四条铁律 & 随身工具</h2>
+        <button class="close-btn" data-close="guideModal" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body guide-content">
+        <div class="guide-block">
+          <h3>拍照四条铁律（让 AI 一眼看清毛病）</h3>
+          <ol>
+            <li><strong>先全景定位，再拍特写：</strong>每进一个新区域，先在门口拍全景再拍局部，避免后续对不上墙面。</li>
+            <li><strong>看不见的毛病贴标签拍：</strong>空鼓、地板响、门晃动、排水慢，写便签贴在旁边一起入镜。</li>
+            <li><strong>裂缝带参照物，漆面用侧光：</strong>裂缝/缝隙旁放硬币或卷尺；查乳胶漆波浪/色差时关闪光灯，用手电贴墙斜照 15–30 度拍。</li>
+            <li><strong>暗处打光，地漏掀盖：</strong>水槽下方、浴室柜下方、吊顶检修口务必打手电或开闪光灯；地漏一定要掀盖拍管口。</li>
+          </ol>
+        </div>
+        <div class="guide-block">
+          <h3>轻量 7 件随身工具</h3>
+          <ul>
+            <li>满电手机 + 充电宝（建议在家提前打开一次本页完成离线缓存）</li>
+            <li>强光手电筒（侧光验墙 + 照暗处管道神器）</li>
+            <li>伸缩空鼓锤（敲墙地砖 + 当指点杆）</li>
+            <li>3–5 米卷尺（测净高/冰箱位/洗衣机位 + 比例尺）</li>
+            <li>插座相位检测仪（插上拍亮灯即可验线序）</li>
+            <li>便签纸 + 记号笔（标记空鼓/异响/反坡）</li>
+            <li>一瓶水 + 纸巾 + 精装交付清单</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 设置弹窗 -->
+  <div class="modal-backdrop hidden" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="settingsTitle">采集设置与本地存储</h2>
+        <button class="close-btn" data-close="settingsModal" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-item">
+          <label class="field-label" for="projectLabelInput">本次验房标题（仅存本机，写入导出报告）</label>
+          <input type="text" id="projectLabelInput" placeholder="例：首次开放日验房记录（可选填房号）" />
+        </div>
+        <div class="setting-item">
+          <label class="field-label" for="qualitySelect">照片画质模式</label>
+          <select id="qualitySelect">
+            <option value="hd">高清推荐（长边 2048px，清晰省内存，防手机卡顿）</option>
+            <option value="uhd">超清大图（长边 3200px，细节更足，体积较大）</option>
+            <option value="raw">保留原图（不压缩，100 张以上可能占满内存）</option>
+          </select>
+          <p class="subtext">说明：2048px 高清模式可清晰识别玻璃 3C 标、细微裂纹和电箱文字，且 100 张照片打包仅约 50MB。</p>
+        </div>
+        <div class="setting-item storage-box" id="storageInfoBox">正在计算本地占用...</div>
+        <div class="setting-item danger-zone">
+          <h3>危险操作</h3>
+          <p class="subtext">请确保已导出并保存 ZIP 数据包后再清空数据。</p>
+          <button class="btn btn-danger btn-full" id="btnClearAll" type="button">清空本机所有验房照片与记录</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 新增临时点位弹窗 -->
+  <div class="modal-backdrop hidden" id="customSlotModal" role="dialog" aria-modal="true" aria-labelledby="customSlotTitle">
+    <div class="modal-sheet modal-sheet-sm">
+      <div class="modal-header">
+        <h2 id="customSlotTitle">新增临时问题点位</h2>
+        <button class="close-btn" data-close="customSlotModal" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="setting-item">
+          <label class="field-label" for="customSlotName">点位名称</label>
+          <input type="text" id="customSlotName" placeholder="例：客厅电视墙右侧踢脚线缝隙" />
+        </div>
+        <div class="setting-item">
+          <label class="field-label" for="customSlotTip">补充说明（可选）</label>
+          <input type="text" id="customSlotTip" placeholder="例：靠近门套处约 3mm 缝隙" />
+        </div>
+        <button class="btn btn-primary btn-full" id="btnConfirmCustomSlot" type="button">添加到当前阶段</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 照片大图预览 Lightbox -->
+  <div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true">
+    <div class="lightbox-top">
+      <div class="lightbox-meta" id="lightboxMeta"></div>
+      <button class="lightbox-close" id="btnCloseLightbox" type="button" aria-label="关闭预览">✕</button>
+    </div>
+    <div class="lightbox-img-wrap">
+      <img id="lightboxImg" alt="现场照片预览" />
+    </div>
+    <div class="lightbox-bottom">
+      <input type="text" id="lightboxCaption" placeholder="给这张照片加个局部说明（例：靠窗第二块砖空鼓）" />
+      <div class="lightbox-actions">
+        <button class="btn btn-outline-light" id="btnDownloadPhoto" type="button">保存单图</button>
+        <button class="btn btn-danger" id="btnDeletePhoto" type="button">删除照片</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轻提示 Toast -->
+  <div class="toast hidden" id="toast"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
