@@ -1,4 +1,4 @@
-const CACHE_NAME = 'home-inspect-cache-v1';
+const CACHE_NAME = 'home-inspect-cache-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -8,7 +8,8 @@ const ASSETS = [
   './zip.js',
   './app.js',
   './manifest.json',
-  './icon.svg'
+  './icon.svg',
+  './floorplan-orig.jpg'
 ];
 
 self.addEventListener('install', (event) => {

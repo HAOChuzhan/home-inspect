@@ -108,6 +108,23 @@ button, input, textarea, select {
   color: var(--warn);
 }
 
+.pill-timer {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.pill-timer.ready {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.map-head-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
 .topbar-actions {
   display: flex;
   gap: 6px;
@@ -261,10 +278,117 @@ button, input, textarea, select {
 
 .floorplan-svg {
   width: 100%;
-  max-width: 340px;
+  max-width: 420px;
   height: auto;
   display: block;
   user-select: none;
+}
+
+.map-mode-tabs {
+  display: inline-flex;
+  background: #EFECE3;
+  padding: 3px;
+  border-radius: 10px;
+  gap: 3px;
+  margin-bottom: 10px;
+}
+
+.map-mode-btn {
+  border: none;
+  background: transparent;
+  color: var(--ink-2);
+  padding: 5px 12px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.map-mode-btn.active {
+  background: #FFFFFF;
+  color: var(--primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.map-views {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.map-pane {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+}
+
+.map-views[data-mode="svg"] .map-pane-orig {
+  display: none;
+}
+
+.map-views[data-mode="orig"] .map-pane-svg {
+  display: none;
+}
+
+.map-views[data-mode="compare"] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  align-items: start;
+}
+
+.floorplan-orig-img {
+  width: 100%;
+  max-width: 390px;
+  height: auto;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: #FAF8F2;
+  cursor: zoom-in;
+  display: block;
+}
+
+.orig-caption {
+  margin-top: 6px;
+  font-size: 11.5px;
+  color: var(--ink-3);
+  text-align: center;
+}
+
+.fp-dim-text {
+  font-size: 10px;
+  font-weight: 700;
+  fill: #3A4854;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.measure-group-block {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #EFECE4;
+}
+
+.measure-group-block:first-child {
+  margin-top: 4px;
+  padding-top: 0;
+  border-top: none;
+}
+
+.measure-group-title {
+  margin: 0 0 3px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.measure-group-tip {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--ink-2);
 }
 
 .fp-zone {
@@ -277,7 +401,7 @@ button, input, textarea, select {
 }
 
 .fp-label {
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 700;
   fill: #1B232A;
   text-anchor: middle;
@@ -292,20 +416,33 @@ button, input, textarea, select {
   pointer-events: none;
 }
 
+.fp-furn-label {
+  font-size: 7.5px;
+  font-weight: 600;
+  fill: #6B5E4C;
+  stroke: none;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.fp-furniture {
+  pointer-events: none;
+}
+
 .map-legend {
   margin-top: 8px;
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 12px;
-  font-size: 12px;
+  gap: 10px;
+  font-size: 11.5px;
   color: var(--ink-2);
 }
 
 .map-legend span {
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 4px;
 }
 
 .dot {
@@ -320,6 +457,116 @@ button, input, textarea, select {
 .dot-partial { background: #FEF0D6; }
 .dot-done { background: #D9F2E5; }
 .dot-issue { background: #FCDFD6; }
+.dot-furn {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px dashed #7D6D58;
+}
+
+/* Opening / Closing 3-Item Ritual Card */
+.ritual-card {
+  border-left: 4px solid var(--accent);
+  background: #FFFDF8;
+}
+
+.ritual-card.ritual-closing {
+  border-left-color: var(--primary);
+}
+
+.ritual-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ritual-head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ritual-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ritual-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.ritual-item.done {
+  background: var(--ok-soft);
+  border-color: #A4D9BE;
+}
+
+.ritual-item input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  accent-color: var(--ok);
+  flex-shrink: 0;
+}
+
+.ritual-item-body strong {
+  display: block;
+  font-size: 13.5px;
+  color: var(--ink);
+}
+
+.ritual-item.done .ritual-item-body strong {
+  text-decoration: line-through;
+  color: var(--ok);
+}
+
+.ritual-item-body span {
+  display: block;
+  font-size: 12px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+
+.timer-strip {
+  margin-top: 10px;
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: var(--surface-warm);
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.timer-text {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.timer-text.ready {
+  color: var(--ok);
+}
+
+.timer-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.timer-btn {
+  padding: 6px 10px;
+  font-size: 12px;
+  border-radius: 8px;
+}
 
 /* Stage Banner */
 .stage-banner {
@@ -589,6 +836,18 @@ button, input, textarea, select {
   background: var(--primary);
   color: #FFFFFF;
   font-size: 10px;
+  padding: 1px 5px;
+  border-radius: 5px;
+}
+
+.thumb-anno-badge {
+  position: absolute;
+  left: 5px;
+  top: 5px;
+  background: rgba(217, 48, 37, 0.9);
+  color: #FFFFFF;
+  font-size: 10px;
+  font-weight: 700;
   padding: 1px 5px;
   border-radius: 5px;
 }
@@ -1059,12 +1318,40 @@ button, input, textarea, select {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   color: #FFFFFF;
 }
 
+.lightbox-top-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn-annotate-entry {
+  border: 1px solid rgba(255, 130, 110, 0.7);
+  background: rgba(217, 48, 37, 0.85);
+  color: #FFFFFF;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-annotate-entry.active {
+  background: #FFFFFF;
+  color: #C53030;
+  border-color: #FFFFFF;
+}
+
 .lightbox-meta {
-  font-size: 13px;
+  font-size: 12.5px;
   color: rgba(255, 255, 255, 0.85);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .lightbox-close {
@@ -1085,13 +1372,74 @@ button, input, textarea, select {
   align-items: center;
   justify-content: center;
   padding: 6px;
+  overflow: hidden;
 }
 
-.lightbox-img-wrap img {
+.lightbox-canvas-box {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   max-width: 100%;
   max-height: 100%;
+}
+
+.lightbox-canvas-box img {
+  max-width: 100%;
+  max-height: calc(100vh - 205px);
   object-fit: contain;
   border-radius: 6px;
+  display: block;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.annotate-canvas {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+  border-radius: 6px;
+}
+
+.annotate-bar {
+  padding: 10px 14px calc(14px + var(--safe-bottom));
+  background: rgba(20, 26, 32, 0.96);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.annotate-tools {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.tool-pill {
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.1);
+  color: #FFFFFF;
+  border-radius: 8px;
+  padding: 7px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.tool-pill.active {
+  background: #D93025;
+  border-color: #FF7870;
+}
+
+.annotate-save-row {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 8px;
 }
 
 .lightbox-bottom {
