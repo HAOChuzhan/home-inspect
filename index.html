@@ -52,9 +52,13 @@
       </div>
       <div class="map-wrap">
         <div class="map-mode-tabs" id="mapModeTabs">
-          <button class="map-mode-btn active" data-map-mode="svg" type="button">交互家具图</button>
+          <button class="map-mode-btn active" data-map-mode="svg" type="button">原格局图</button>
+          <button class="map-mode-btn" data-map-mode="remodel" type="button">改造布局图</button>
           <button class="map-mode-btn" data-map-mode="orig" type="button">户型原图</button>
-          <button class="map-mode-btn" data-map-mode="compare" type="button">并排对比</button>
+          <button class="map-mode-btn" data-map-mode="compare" type="button">改造对比</button>
+        </div>
+        <div class="remodel-banner hidden" id="remodelBanner">
+          <strong>当前改造定稿：</strong>4.35m 对称双隐形门电视墙 · 过道全并入 12㎡ 衣帽间（隔墙左移 25cm，中区正对双开门摆 1.4m 电竞桌 + 4.6m 完整东衣柜 + 西南角落地飘窗抽屉 L 型梳妆台）· 开阔主卧靠主卫墙 2.0m 衣柜 + 右移隐形主卫门 + 极简猫咪飘窗。
         </div>
         <div class="map-views" id="mapViews" data-mode="svg">
           <div class="map-pane map-pane-svg">
@@ -70,7 +74,10 @@
           <span><i class="dot dot-partial"></i>进行中</span>
           <span><i class="dot dot-done"></i>已拍齐</span>
           <span><i class="dot dot-issue"></i>标有问题</span>
-          <span><i class="dot dot-furn"></i>虚线为参考家具/柜体</span>
+          <span><i class="dot dot-furn"></i>虚线为家具/柜体</span>
+          <span class="remodel-legend-item hidden"><i class="dot dot-demo"></i>红虚线拆墙</span>
+          <span class="remodel-legend-item hidden"><i class="dot dot-build"></i>蓝实线砌墙</span>
+          <span class="remodel-legend-item hidden"><i class="dot dot-newdoor"></i>绿门新开/移门</span>
         </div>
       </div>
     </section>

@@ -286,6 +286,8 @@ button, input, textarea, select {
 
 .map-mode-tabs {
   display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
   background: #EFECE3;
   padding: 3px;
   border-radius: 10px;
@@ -297,17 +299,30 @@ button, input, textarea, select {
   border: none;
   background: transparent;
   color: var(--ink-2);
-  padding: 5px 12px;
+  padding: 5px 10px;
   border-radius: 8px;
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .map-mode-btn.active {
   background: #FFFFFF;
   color: var(--primary);
   box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+}
+
+.remodel-banner {
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  background: var(--primary-soft);
+  border: 1px solid #C0DFDD;
+  color: #0D4F4F;
+  font-size: 12px;
+  line-height: 1.45;
 }
 
 .map-views {
@@ -325,7 +340,8 @@ button, input, textarea, select {
   width: 100%;
 }
 
-.map-views[data-mode="svg"] .map-pane-orig {
+.map-views[data-mode="svg"] .map-pane-orig,
+.map-views[data-mode="remodel"] .map-pane-orig {
   display: none;
 }
 
@@ -460,6 +476,18 @@ button, input, textarea, select {
 .dot-furn {
   background: rgba(255, 255, 255, 0.7);
   border: 1px dashed #7D6D58;
+}
+.dot-demo {
+  background: transparent;
+  border: 1.5px dashed #DC2626;
+}
+.dot-build {
+  background: #2563EB;
+  border-color: #2563EB;
+}
+.dot-newdoor {
+  background: #059669;
+  border-color: #059669;
 }
 
 /* Opening / Closing 3-Item Ritual Card */

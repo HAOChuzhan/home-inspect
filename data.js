@@ -90,6 +90,19 @@ export const MEASUREMENT_GROUPS = [
       { id: 'm_kitchen_h', label: '厨房 & 卫生间净高（吊顶下）', placeholder: '例：厨2.40m / 卫2.38m', hint: '合同参考 ≥2.30m' },
       { id: 'm_floorheat', label: '地暖分集水器压力表读数（如有）', placeholder: '例：0.4 MPa（保压正常）', hint: '低于 0.2 MPa 需报修' }
     ]
+  },
+  {
+    id: 'remodel_check',
+    title: '四、改造定稿必核尺寸（双隐形门 + 12㎡衣帽间 + 主卫移门）',
+    tip: '现场实测这 6 项即可最终拍板隔墙是否需左移 25cm、主卫门右移及双隐形门对称方案。',
+    items: [
+      { id: 'm_rem_span', label: '客厅两黑剪力墙间总净跨（主卫黑墙→阳台黑墙）', placeholder: '例：4350 mm（预估约 4.35m）', hint: '核对 0.9+2.55+0.9 对称双隐形门' },
+      { id: 'm_rem_rbdoor', label: '客厅下墙右段（原门垛→阳台黑墙左缘净宽）', placeholder: '例：1420 mm（预估约 1.4m）', hint: '核对右下次卧新开 0.9m 隐形门余量' },
+      { id: 'm_rem_closetw', label: '原中下次卧（衣帽间）墙到墙真实净宽', placeholder: '例：2520 mm（≥2650可免移墙）', hint: '决定隔墙是否需向主卧左移 25cm' },
+      { id: 'm_rem_masterwh', label: '原主卧真实净宽 × 不含飘窗净进深', placeholder: '例：3390 × 4610 mm', hint: '确认左移 25cm 后床尾仍 ≥90cm' },
+      { id: 'm_rem_mbath', label: '主卫现状：淋浴/马桶/台盆各自靠墙与尺寸', placeholder: '例：左淋浴 / 北台盆 / 右马桶', hint: '核对主卫门右移至黑墙旁是否撞台盆' },
+      { id: 'm_rem_beamcat', label: '主卧/衣帽间隔墙上方梁底高 + 南窗防猫纱窗', placeholder: '例：梁底 2450mm / 已配金刚网纱窗', hint: '决定 1.5m 双开门顶高与养猫安全' }
+    ]
   }
 ];
 
@@ -542,6 +555,112 @@ export const FLOORPLAN_ZONES = [
     path: 'M 278 396 H 390 V 592 H 278 Z',
     labelX: 334,
     labelY: 486,
+    showCount: true
+  }
+];
+
+// 改造定稿版全屋多边形（方案1对称双隐形门 + 吃掉过道12㎡衣帽间隔墙左移25cm + 主卫门右移 + 极简猫咪飘窗）
+export const REMODEL_FLOORPLAN_ZONES = [
+  {
+    id: 'rz_nbed',
+    stageId: 's1',
+    label: '上方次卧',
+    path: 'M 120 46 H 222 V 176 H 120 Z',
+    labelX: 162,
+    labelY: 79,
+    showCount: true
+  },
+  {
+    id: 'rz_entry',
+    stageId: 's1',
+    label: '玄关',
+    path: 'M 120 176 H 222 V 224 H 120 Z',
+    labelX: 158,
+    labelY: 208,
+    showCount: false
+  },
+  {
+    id: 'rz_kitchen',
+    stageId: 's2',
+    label: '厨房',
+    path: 'M 222 84 H 330 V 188 H 222 Z',
+    labelX: 280,
+    labelY: 148,
+    showCount: true
+  },
+  {
+    id: 'rz_equip',
+    stageId: 's2',
+    label: '设备\n平台',
+    path: 'M 330 84 H 390 V 216 H 330 Z',
+    labelX: 360,
+    labelY: 170,
+    showCount: true
+  },
+  {
+    id: 'rz_living',
+    stageId: 's3',
+    label: '餐客厅',
+    // 客厅下方拉通齐平至 y=396（原过道已 100% 吃进衣帽间！）
+    path: 'M 222 188 H 330 V 396 H 160 V 324 H 172 V 224 H 222 Z',
+    labelX: 256,
+    labelY: 274,
+    showCount: true
+  },
+  {
+    id: 'rz_rbalc',
+    stageId: 's3',
+    label: '右侧\n长阳台',
+    path: 'M 330 216 H 390 V 396 H 330 Z',
+    labelX: 360,
+    labelY: 268,
+    showCount: true
+  },
+  {
+    id: 'rz_pbath',
+    stageId: 's4',
+    label: '公卫',
+    path: 'M 120 224 H 172 V 324 H 120 Z',
+    labelX: 155,
+    labelY: 264,
+    showCount: true
+  },
+  {
+    id: 'rz_mbath',
+    stageId: 's4',
+    label: '主卫(移门)',
+    path: 'M 58 324 H 160 V 392 H 58 Z',
+    labelX: 108,
+    labelY: 366,
+    showCount: true
+  },
+  {
+    id: 'rz_mbed',
+    stageId: 's5',
+    label: '开阔大主卧',
+    // 隔墙向主卧微移 25cm (x=177)，净宽约 3.14m，方正零隔断
+    path: 'M 58 392 H 177 V 592 H 58 Z',
+    labelX: 114,
+    labelY: 432,
+    showCount: true
+  },
+  {
+    id: 'rz_closet',
+    stageId: 's5',
+    label: '12㎡衣帽间',
+    // 吃进原过道(y=396..436) + 隔墙左移至 x=177，净宽约 2.75m
+    path: 'M 177 396 H 278 V 592 H 177 Z',
+    labelX: 224,
+    labelY: 433,
+    showCount: true
+  },
+  {
+    id: 'rz_rbed',
+    stageId: 's5',
+    label: '右下次卧',
+    path: 'M 278 396 H 390 V 592 H 278 Z',
+    labelX: 334,
+    labelY: 436,
     showCount: true
   }
 ];

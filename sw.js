@@ -1,4 +1,4 @@
-const CACHE_NAME = 'home-inspect-cache-v4';
+const CACHE_NAME = 'home-inspect-cache-v5';
 const ASSETS = [
   './',
   './index.html',
